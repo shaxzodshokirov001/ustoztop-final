@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UstozTop — Все учебные центры Узбекистана</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background-color: #f8fafc; color: #0f172a; padding-bottom: 60px; }
+        
+        header { background: linear-gradient(135deg, #4f46e5, #312e81); color: white; padding: 50px 20px; text-align: center; }
+        header h1 { font-size: 2.8rem; font-weight: 700; margin-bottom: 12px; letter-spacing: -0.05em; }
+        header p { font-size: 1.2rem; opacity: 0.85; }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        /* Умная панель фильтрации */
+        .filters-container { background: white; padding: 24px; border-radius: 16px; margin-top: -30px; margin-bottom: 40px; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; display: flex; gap: 20px; flex-wrap: wrap; }
+        .filter-box { display: flex; flex-direction: column; gap: 8px; flex: 1; min-width: 250px; }
+        .filter-box label { font-size: 0.8rem; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em; }
+        .select-custom { padding: 12px 16px; border-radius: 10px; border: 1px solid #cbd5e1; background-color: #fff; font-size: 1rem; color: #334155; outline: none; cursor: pointer; transition: all 0.2s; }
+        .select-custom:focus { border-color: #4f46e5; box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1); }
+
+        /* Плитка карточек */
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 30px; }
+
+        .card { background: white; border-radius: 20px; padding: 28px; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.03); border: 1px solid #e2e8f0; position: relative; transition: all 0.2s ease-in-out; display: flex; flex-direction: column; justify-content: space-between; }
+        .card:hover { transform: translateY(-4px); box-shadow: 0 20px 25px -5px rgba(0,0,0,0.06); }
+
+        .top-badge { position: absolute; top: 24px; right: 24px; background: #fffbeb; color: #b45309; padding: 4px 14px; border-radius: 9999px; font-size: 0.75rem; font-weight: 700; border: 1px solid #fde68a; text-transform: uppercase; }
+
+        .card h2 { font-size: 1.4rem; font-weight: 700; margin-bottom: 8px; color: #1e293b; padding-right: 70px; }
+        .info-text { color: #64748b; font-size: 0.9rem; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+        .info-text a { color: #4f46e5; text-decoration: none; font-weight: 500; }
+        .info-text a:hover { text-decoration: underline; }
+
+        .tag-course { background: #eef2ff; color: #4f46e5; padding: 6px 14px; border-radius: 8px; font-size: 0.85rem; font-weight: 600; margin-top: 10px; margin-bottom: 16px; display: inline-block; }
+        .description { color: #475569; font-size: 0.95rem; line-height: 1.6; margin-bottom: 24px; flex-grow: 1; }
+        
+        .card-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #f1f5f9; padding-top: 18px; margin-top: auto; }
+        .star-rating { color: #f59e0b; font-weight: 700; font-size: 1.05rem; display: flex; align-items: center; gap: 4px; }
+        .btn-tg { background: #0284c7; color: white; text-decoration: none; padding: 10px 20px; border-radius: 10px; font-size: 0.9rem; font-weight: 600; transition: background 0.2s; }
+        .btn-tg:hover { background: #0369a1; }
+        
+        .empty-state { text-align: center; color: #64748b; font-size: 1.2rem; width: 100%; grid-column: 1 / -1; padding: 60px 0; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>UstozTop</h1>
+        <p>Найди лучший учебный центр в своей области в один клик</p>
+    </header>
+
+    <div class="container">
+        <div class="filters-container">
+            <div class="filter-box">
+                <label for="city-select">🌍 Регион Узбекистана</label>
+                <select id="city-select" class="select-custom">
+                    <option value="all">Все регионы</option>
+                    <option value="Ташкент">г. Ташкент</option>
+                    <option value="Андижанская область">Андижанская область</option>
+                    <option value="Бухарская область">Бухарская область</option>
+                    <option value="Джизакская область">Джизакская область</option>
+                    <option value="Кашкадарьинская область">Кашкадарьинская область</option>
+                    <option value="Навоийская область">Навоийская область</option>
+                    <option value="Наманганская область">Наманганская область</option>
+                    <option value="Самаркандская область">Самаркандская область</option>
+                    <option value="Сурхандарьинская область">Сурхандарьинская область</option>
+                    <option value="Сырдарьинская область">Сырдарьинская область</option>
+                    <option value="Ташкентская область">Ташкентская область</option>
+                    <option value="Ферганская область">Ферганская область</option>
+                    <option value="Хорезмская область">Хорезмская область</option>
+                    <option value="Республика Каракалпакстан">Республика Каракалпакстан</option>
+                </select>
+            </div>
+
+            <div class="filter-box">
+                <label for="course-select">📚 Направление обучения</label>
+                <select id="course-select" class="select-custom">
+                    <option value="all">Все направления</option>
+                    <option value="Английский язык">Английский язык (IELTS / SAT / CEFR)</option>
+                    <option value="Корейский язык">Корейский язык (TOPIK)</option>
+                    <option value="Немецкий язык">Немецкий язык (Goethe)</option>
+                    <option value="Русский язык">Русский язык / Литература</option>
+                    <option value="Арабский язык">Арабский язык / Таджвид</option>
+                    <option value="Математика">Математика</option>
+                    <option value="Физика">Физика</option>
+                    <option value="Химия">Химия / Биология</option>
+                    <option value="IT-курсы">IT и Программирование</option>
+                    <option value="Компьютерная грамотность">Компьютерная грамотность (Excel/Word)</option>
+                    <option value="Дизайн">Графический дизайн / 3D</option>
+                    <option value="Подготовка к школе">Подготовка к школе / Ментальная арифметика</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="grid" id="centers-grid"></div>
+    </div>
+
+    <script>
+        let centersData = [];
+
+        async function fetchCenters() {
+            try {
+               // Автоматически подставит адрес твоего будущего сервера в интернете
+const res = await fetch(`${window.location.origin}/centers`);
+                centersData = await res.json();
+                applyFiltering();
+            } catch (err) {
+                console.error("Ошибка подключения к серверу:", err);
+            }
+        }
+
+        function applyFiltering() {
+            const cityFilter = document.getElementById('city-select').value;
+            const courseFilter = document.getElementById('course-select').value;
+            const grid = document.getElementById('centers-grid');
+            
+            grid.innerHTML = '';
+
+            const result = centersData.filter(center => {
+                const isCorrectCity = (cityFilter === 'all' || center.city === cityFilter);
+                const isCorrectCourse = (courseFilter === 'all' || center.courses.toLowerCase().includes(courseFilter.toLowerCase()));
+                return isCorrectCity && isCorrectCourse;
+            });
+
+            if (result.length === 0) {
+                grid.innerHTML = '<div class="empty-state">В этом регионе пока нет учебных центров по данному направлению 😔</div>';
+                return;
+            }
+
+            result.forEach(center => {
+                const cardHtml = document.createElement('div');
+                cardHtml.className = 'card';
+                cardHtml.innerHTML = `
+                    ${center.is_premium ? '<span class="top-badge">Топ</span>' : ''}
+                    <div>
+                        <h2>${center.title}</h2>
+                        <div class="info-text">📍 <b>Локация:</b> ${center.city}, ${center.address || ''}</div>
+                        <div class="info-text">📞 <b>Телефон:</b> <a href="tel:${center.phone}">${center.phone}</a></div>
+                        <div class="tag-course">${center.courses}</div>
+                        <p class="description">${center.description || ''}</p>
+                    </div>
+                    <div class="card-footer">
+                        <div class="star-rating">⭐ ${center.rating || '5.0'}</div>
+                        <a href="${center.telegram || '#'}" target="_blank" class="btn-tg">Telegram</a>
+                    </div>
+                `;
+                grid.appendChild(cardHtml);
+            });
+        }
+
+        document.getElementById('city-select').addEventListener('change', applyFiltering);
+        document.getElementById('course-select').addEventListener('change', applyFiltering);
+
+        fetchCenters();
+    </script>
+</body>
+</html>
